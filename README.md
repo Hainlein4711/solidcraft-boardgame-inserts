@@ -91,6 +91,11 @@ The trays are placed as they sit in the box and named by row and column (`Tray A
 
 `build.sh` runs the unit tests, builds the component, and runs `solidcraft-cli plugin check` and `solidcraft-cli plugin test boardgame-inserts --require-cases`.
 
+## Works well with
+
+- **[Tool Inserts](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts)** — Cut custom-outline pockets for irregular components, dice towers, or hobby tools.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Check bed fit, split oversized trays, and estimate filament cost before printing.
+
 ## Feedback
 
 **Tell us which box you organised.** Missing a card size, a tray shape or a setting? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/boardgame-inserts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-boardgame-inserts/issues). Every comment is read and answered.
