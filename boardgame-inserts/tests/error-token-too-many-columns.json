@@ -1,0 +1,11 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "width": 60,
+    "columns": 10
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "at most 7 fit"
+  }
+}

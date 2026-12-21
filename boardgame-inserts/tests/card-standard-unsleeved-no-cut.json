@@ -1,0 +1,36 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "standard",
+    "sleeved": false,
+    "cards": 60,
+    "finger_cut": "none"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          63.5,
+          88.0
+        ],
+        "card_thickness": 0.32,
+        "well": [
+          65.5,
+          90.0,
+          19.2
+        ],
+        "outer": [
+          69.5,
+          94.0,
+          20.8
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 22702.4
+      }
+    }
+  }
+}

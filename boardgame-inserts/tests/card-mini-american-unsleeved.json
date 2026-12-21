@@ -1,0 +1,34 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "mini-american",
+    "sleeved": false,
+    "cards": 40,
+    "decks": 3,
+    "finger_width": 20
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          41.0,
+          63.0
+        ],
+        "well": [
+          43.0,
+          65.0,
+          12.8
+        ],
+        "outer": [
+          137.0,
+          69.0,
+          14.4
+        ],
+        "decks": 3
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

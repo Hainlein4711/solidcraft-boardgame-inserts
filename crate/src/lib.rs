@@ -1,0 +1,126 @@
+#![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+
+mod box_planner;
+mod card_tray;
+mod common;
+mod token_tray;
+mod tray;
+
+#[cfg(target_arch = "wasm32")]
+mod component {
+    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+
+    use craft::plugin::commands;
+    use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::entry::Guest;
+    use serde_json::{Value, json};
+
+    use crate::box_planner;
+    use crate::card_tray;
+    use crate::common::{self, PlanError, Step};
+    use crate::token_tray;
+
+    struct Plugin;
+
+    impl Guest for Plugin {
+        fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            let params: Value =
+                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
+            let result = match entry.as_str() {
+                "card-tray" => run_card_tray(&params),
+                "token-tray" => run_token_tray(&params),
+                "box-planner" => run_box_planner(&params),
+                other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            };
+            if result.is_ok() {
+                let _ = commands::run("view.fit", "{}");
+            }
+            result
+        }
+    }
+
+    fn run_steps(steps: &[Step], fallbacks: &[String]) -> Result<Vec<String>, PluginError> {
+        let mut names: Vec<String> = fallbacks.to_vec();
+        for step in steps {
+            let mut call = step.params.clone();
+            if !step.creates
+                && let Some(target) = names.get(step.part)
+            {
+                call["targets"] = json!([target]);
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.creates
+                && let Some(slot) = names.get_mut(step.part)
+            {
+                *slot = created(&reply, slot);
+            }
+        }
+        Ok(names)
+    }
+
+    fn origin() -> Result<f64, PluginError> {
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        Ok(common::origin_x(&measure))
+    }
+
+    fn run_card_tray(params: &Value) -> Result<String, PluginError> {
+        let r = card_tray::request(params).map_err(from_plan)?;
+        let names = run_steps(
+            &card_tray::steps(&r, origin()?),
+            &[card_tray::BODY.to_string()],
+        )?;
+        Ok(card_tray::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_token_tray(params: &Value) -> Result<String, PluginError> {
+        let r = token_tray::request(params).map_err(from_plan)?;
+        let names = run_steps(
+            &token_tray::steps(&r, origin()?),
+            &[token_tray::BODY.to_string(), token_tray::LID.to_string()],
+        )?;
+        let lid = if r.lid {
+            names.get(1).map(String::as_str)
+        } else {
+            None
+        };
+        Ok(token_tray::reply(&r, &names[0], lid).to_string())
+    }
+
+    fn run_box_planner(params: &Value) -> Result<String, PluginError> {
+        let r = box_planner::request(params).map_err(from_plan)?;
+        let fallbacks: Vec<String> = r.trays.iter().map(|t| t.name.clone()).collect();
+        let names = run_steps(&box_planner::steps(&r, origin()?), &fallbacks)?;
+        Ok(box_planner::reply(&r, &names).to_string())
+    }
+
+    fn created(reply: &str, fallback: &str) -> String {
+        serde_json::from_str::<Value>(reply)
+            .ok()
+            .and_then(|v| {
+                v.get("created_bodies")?
+                    .get(0)?
+                    .as_str()
+                    .map(str::to_string)
+            })
+            .unwrap_or_else(|| fallback.to_string())
+    }
+
+    fn parse(text: &str) -> Result<Value, PluginError> {
+        serde_json::from_str(text).map_err(|e| invalid("reply", e.to_string()))
+    }
+
+    fn from_plan(e: PlanError) -> PluginError {
+        match e {
+            PlanError::Field { field, reason } => invalid(field, reason),
+        }
+    }
+
+    fn invalid(field: &str, reason: impl Into<String>) -> PluginError {
+        PluginError::InvalidInput(FieldFailure {
+            field: field.into(),
+            reason: reason.into(),
+        })
+    }
+
+    export!(Plugin);
+}

@@ -1,0 +1,46 @@
+{
+  "entry": "box-planner",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 4,
+        "tray_height": 67.0,
+        "trays": [
+          {
+            "name": "Tray A1",
+            "outer": [
+              143.5,
+              143.5,
+              67.0
+            ]
+          },
+          {
+            "name": "Tray A2",
+            "position": [
+              145.5,
+              1.0
+            ]
+          },
+          {
+            "name": "Tray B1"
+          },
+          {
+            "name": "Tray B2",
+            "inner": [
+              140.3,
+              140.3,
+              65.8
+            ]
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 4,
+      "total": {
+        "volume_mm3": 337870.512
+      }
+    }
+  }
+}

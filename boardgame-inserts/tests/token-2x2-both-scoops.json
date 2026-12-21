@@ -1,0 +1,28 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "width": 80,
+    "depth": 60,
+    "height": 20,
+    "columns": 2,
+    "rows": 2,
+    "scoop": "both"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "compartments": 4,
+        "scoop": "both",
+        "scoop_radius": 13.5,
+        "compartment": [
+          37.0,
+          27.0,
+          18.8
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

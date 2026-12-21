@@ -1,0 +1,25 @@
+{
+  "entry": "token-tray",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "compartments": 12,
+        "scoop": "front",
+        "scoop_radius": 13.666666667,
+        "outer": [
+          120.0,
+          90.0,
+          25.0
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 68551.342
+      }
+    },
+    "tolerance": 1e-05
+  }
+}

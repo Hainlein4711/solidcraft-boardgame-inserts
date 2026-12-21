@@ -1,0 +1,32 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "columns": 4,
+    "rows": 3,
+    "lid": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "compartments": 12,
+        "compartment": [
+          27.5,
+          27.333333333,
+          20.3
+        ],
+        "lid": {
+          "size": [
+            117.4,
+            88.7,
+            2.0
+          ],
+          "slot_height": 2.3
+        },
+        "lid_body": "Token tray lid"
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

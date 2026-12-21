@@ -1,0 +1,37 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "custom",
+    "card_width": 50,
+    "card_length": 75,
+    "sleeved": false,
+    "cards": 20,
+    "card_thickness": 0.3,
+    "max_height": 30,
+    "clearance": 0.5
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          50.0,
+          75.0
+        ],
+        "well": [
+          51.0,
+          76.0,
+          6.0
+        ],
+        "outer": [
+          55.0,
+          80.0,
+          7.6
+        ],
+        "max_cards": 94
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

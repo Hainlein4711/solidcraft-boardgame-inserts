@@ -1,0 +1,12 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "mini-american",
+    "sleeved": false,
+    "finger_width": 60
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "must be at most 55 mm"
+  }
+}

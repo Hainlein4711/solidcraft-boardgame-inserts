@@ -1,0 +1,26 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "bridge",
+    "sleeved": true,
+    "cards": 40
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          60.0,
+          92.0
+        ],
+        "well": [
+          62.0,
+          94.0,
+          24.0
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

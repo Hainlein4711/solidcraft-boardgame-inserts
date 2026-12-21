@@ -1,0 +1,68 @@
+{
+  "entry": "box-planner",
+  "params": {
+    "box_width": 290,
+    "box_depth": 291,
+    "box_height": 60,
+    "widths": "1,1,2",
+    "depths": "2,1",
+    "scoop": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 6,
+        "across": 3,
+        "along": 2,
+        "tray_height": 57.0,
+        "trays": [
+          {
+            "name": "Tray A1",
+            "position": [
+              1.0,
+              1.0
+            ],
+            "outer": [
+              71.5,
+              192.0,
+              57.0
+            ]
+          },
+          {
+            "name": "Tray A2",
+            "position": [
+              73.5,
+              1.0
+            ]
+          },
+          {
+            "name": "Tray A3",
+            "outer": [
+              143.0,
+              192.0,
+              57.0
+            ]
+          },
+          {
+            "name": "Tray B1",
+            "outer": [
+              71.5,
+              96.0,
+              57.0
+            ],
+            "scoop_radius": 25.0
+          },
+          {
+            "name": "Tray B2"
+          },
+          {
+            "name": "Tray B3"
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 6
+    }
+  }
+}

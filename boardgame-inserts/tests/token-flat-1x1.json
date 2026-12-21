@@ -1,0 +1,29 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "width": 60,
+    "depth": 50,
+    "height": 20,
+    "columns": 1,
+    "rows": 1,
+    "scoop": "none"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "compartments": 1,
+        "compartment": [
+          56.0,
+          46.0,
+          18.8
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 11571.2
+      }
+    }
+  }
+}

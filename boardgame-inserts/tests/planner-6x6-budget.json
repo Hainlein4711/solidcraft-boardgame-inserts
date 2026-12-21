@@ -1,0 +1,21 @@
+{
+  "entry": "box-planner",
+  "params": {
+    "box_width": 300,
+    "box_depth": 300,
+    "box_height": 40,
+    "across": 6,
+    "along": 6,
+    "scoop": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 36
+      }
+    },
+    "model": {
+      "body_count": 36
+    }
+  }
+}

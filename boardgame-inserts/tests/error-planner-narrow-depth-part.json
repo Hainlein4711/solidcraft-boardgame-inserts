@@ -1,0 +1,11 @@
+{
+  "entry": "box-planner",
+  "params": {
+    "box_depth": 40,
+    "depths": "1,8"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "narrowest"
+  }
+}

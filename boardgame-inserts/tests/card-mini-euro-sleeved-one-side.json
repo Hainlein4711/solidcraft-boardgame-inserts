@@ -1,0 +1,34 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "mini-euro",
+    "sleeved": true,
+    "cards": 30,
+    "finger_cut": "one",
+    "finger_width": 20
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          47.0,
+          71.0
+        ],
+        "well": [
+          49.0,
+          73.0,
+          18.0
+        ],
+        "outer": [
+          53.0,
+          77.0,
+          19.6
+        ],
+        "finger_cut": "one"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

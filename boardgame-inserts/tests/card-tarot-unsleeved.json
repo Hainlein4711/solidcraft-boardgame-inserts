@@ -1,0 +1,26 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "tarot",
+    "sleeved": false,
+    "cards": 78
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          70.0,
+          120.0
+        ],
+        "well": [
+          72.0,
+          122.0,
+          24.96
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

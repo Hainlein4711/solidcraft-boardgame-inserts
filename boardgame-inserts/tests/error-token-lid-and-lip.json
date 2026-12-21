@@ -1,0 +1,11 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "lid": true,
+    "stack_lip": true
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "has no stacking lip"
+  }
+}

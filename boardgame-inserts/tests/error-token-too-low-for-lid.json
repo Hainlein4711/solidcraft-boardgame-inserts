@@ -1,0 +1,12 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "lid": true,
+    "height": 8,
+    "floor": 2
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "too low for a lid"
+  }
+}

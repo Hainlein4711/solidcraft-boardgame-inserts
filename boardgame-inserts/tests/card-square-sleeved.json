@@ -1,0 +1,33 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "square",
+    "sleeved": true,
+    "sleeve_allowance": 2,
+    "cards": 20,
+    "decks": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          72.0,
+          72.0
+        ],
+        "well": [
+          74.0,
+          74.0,
+          12.0
+        ],
+        "outer": [
+          154.0,
+          78.0,
+          13.6
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

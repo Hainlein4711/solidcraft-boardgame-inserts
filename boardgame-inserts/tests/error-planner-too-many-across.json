@@ -1,0 +1,11 @@
+{
+  "entry": "box-planner",
+  "params": {
+    "box_width": 60,
+    "across": 6
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "at most 4 fit"
+  }
+}

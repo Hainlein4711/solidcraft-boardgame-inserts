@@ -1,0 +1,9 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "poster"
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

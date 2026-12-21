@@ -1,0 +1,4 @@
+crate/target/
+boardgame-inserts/boardgame-inserts.wasm
+boardgame-inserts.zip
+out/

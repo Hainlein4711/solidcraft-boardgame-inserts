@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "boardgame-inserts",
+  "name": "Board Game Inserts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Printable board game organisers: card trays for any card and sleeve size, scooped token trays with slide-in lids, and a planner that splits a box into trays.",
+  "description": "README.md",
+  "category": "hobby",
+  "tags": [
+    "board-games",
+    "insert",
+    "organizer",
+    "card-tray",
+    "token-tray",
+    "sleeves",
+    "storage",
+    "tabletop",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "boardgame-inserts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/card-tray.png",
+      "role": "image"
+    },
+    {
+      "path": "images/token-tray-lid.png",
+      "role": "image"
+    },
+    {
+      "path": "images/token-tray-both.png",
+      "role": "image"
+    },
+    {
+      "path": "images/box-planner.png",
+      "role": "image"
+    }
+  ]
+}

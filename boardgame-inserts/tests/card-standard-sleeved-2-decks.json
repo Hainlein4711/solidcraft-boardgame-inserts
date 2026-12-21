@@ -1,0 +1,35 @@
+{
+  "entry": "card-tray",
+  "params": {
+    "card_size": "standard",
+    "sleeved": true,
+    "cards": 50,
+    "decks": 2,
+    "finger_cut": "both"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "card": [
+          66.5,
+          91.0
+        ],
+        "card_thickness": 0.6,
+        "well": [
+          68.5,
+          93.0,
+          30.0
+        ],
+        "outer": [
+          143.0,
+          97.0,
+          31.6
+        ],
+        "decks": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

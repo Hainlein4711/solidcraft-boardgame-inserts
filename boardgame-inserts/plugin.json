@@ -1,0 +1,487 @@
+{
+  "id": "boardgame-inserts",
+  "name": "Board Game Inserts",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
+  "updates": {
+    "github": "Hainlein4711/solidcraft-boardgame-inserts"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "boardgame-inserts.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "view.fit"
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 32,
+      "deadline_ms": 5000
+    },
+    "ribbon_groups": [
+      {
+        "label": "Board Game Inserts",
+        "entries": [
+          "card-tray",
+          "token-tray",
+          "box-planner"
+        ],
+        "icon": "icons/boardgame-inserts.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "card-tray",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Card Tray",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "card_size": {
+              "type": "string",
+              "title": "Card size",
+              "default": "standard",
+              "x-solidcraft-section": "Cards",
+              "oneOf": [
+                {
+                  "const": "standard",
+                  "title": "Standard / poker (63.5 × 88 mm)"
+                },
+                {
+                  "const": "bridge",
+                  "title": "Bridge (57 × 89 mm)"
+                },
+                {
+                  "const": "mini-american",
+                  "title": "Mini American (41 × 63 mm)"
+                },
+                {
+                  "const": "mini-euro",
+                  "title": "Mini Euro (44 × 68 mm)"
+                },
+                {
+                  "const": "euro",
+                  "title": "Euro (59 × 92 mm)"
+                },
+                {
+                  "const": "square",
+                  "title": "Square (70 × 70 mm)"
+                },
+                {
+                  "const": "tarot",
+                  "title": "Tarot (70 × 120 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size"
+                }
+              ]
+            },
+            "card_width": {
+              "type": "number",
+              "title": "Card width",
+              "unit": "mm",
+              "default": 63.5,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "card_size",
+                "eq": "custom"
+              }
+            },
+            "card_length": {
+              "type": "number",
+              "title": "Card length",
+              "unit": "mm",
+              "default": 88.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "card_size",
+                "eq": "custom"
+              }
+            },
+            "sleeved": {
+              "type": "boolean",
+              "title": "Sleeved cards",
+              "default": true
+            },
+            "sleeve_allowance": {
+              "type": "number",
+              "title": "Sleeve allowance (added to width and length)",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 0.0,
+              "maximum": 10.0,
+              "x-solidcraft-visible-when": {
+                "field": "sleeved",
+                "eq": true
+              }
+            },
+            "cards": {
+              "type": "integer",
+              "title": "Cards per deck",
+              "default": 60,
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "card_thickness": {
+              "type": "number",
+              "title": "Card thickness (0 = 0.32 bare / 0.6 sleeved)",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 3.0
+            },
+            "decks": {
+              "type": "integer",
+              "title": "Decks side by side",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance around the cards (each side)",
+              "unit": "mm",
+              "default": 1.0,
+              "minimum": 0.0,
+              "maximum": 5.0,
+              "x-solidcraft-section": "Tray"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 10.0
+            },
+            "floor": {
+              "type": "number",
+              "title": "Floor thickness",
+              "unit": "mm",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 10.0
+            },
+            "finger_cut": {
+              "type": "string",
+              "title": "Finger cut-out",
+              "default": "both",
+              "oneOf": [
+                {
+                  "const": "both",
+                  "title": "Both long sides"
+                },
+                {
+                  "const": "one",
+                  "title": "One long side"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ]
+            },
+            "finger_width": {
+              "type": "number",
+              "title": "Finger cut-out width",
+              "unit": "mm",
+              "default": 25.0,
+              "minimum": 10.0,
+              "maximum": 80.0,
+              "x-solidcraft-visible-when": {
+                "field": "finger_cut",
+                "in": [
+                  "both",
+                  "one"
+                ]
+              }
+            },
+            "max_height": {
+              "type": "number",
+              "title": "Max tray height (0 = no limit)",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 300.0
+            }
+          },
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Card Tray",
+          "x-solidcraft-icon": "icons/card-tray.svg"
+        }
+      },
+      {
+        "name": "token-tray",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Token Tray",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "width": {
+              "type": "number",
+              "title": "Width (X)",
+              "unit": "mm",
+              "default": 120.0,
+              "minimum": 30.0,
+              "maximum": 400.0,
+              "x-solidcraft-section": "Size"
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth (Y)",
+              "unit": "mm",
+              "default": 90.0,
+              "minimum": 30.0,
+              "maximum": 400.0
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "unit": "mm",
+              "default": 25.0,
+              "minimum": 8.0,
+              "maximum": 150.0
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 10
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 10
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 6.0
+            },
+            "floor": {
+              "type": "number",
+              "title": "Floor thickness",
+              "unit": "mm",
+              "default": 1.2,
+              "minimum": 0.8,
+              "maximum": 6.0
+            },
+            "scoop": {
+              "type": "string",
+              "title": "Scooped floor",
+              "default": "front",
+              "x-solidcraft-section": "Scoop",
+              "oneOf": [
+                {
+                  "const": "front",
+                  "title": "Front edge"
+                },
+                {
+                  "const": "both",
+                  "title": "Front and back edges"
+                },
+                {
+                  "const": "none",
+                  "title": "Flat floor"
+                }
+              ]
+            },
+            "scoop_radius": {
+              "type": "number",
+              "title": "Scoop radius (0 = automatic)",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 60.0,
+              "x-solidcraft-visible-when": {
+                "field": "scoop",
+                "in": [
+                  "front",
+                  "both"
+                ]
+              }
+            },
+            "stack_lip": {
+              "type": "boolean",
+              "title": "Stacking lip",
+              "default": false,
+              "x-solidcraft-section": "Lid and stacking"
+            },
+            "lip_height": {
+              "type": "number",
+              "title": "Lip height",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.0,
+              "maximum": 5.0,
+              "x-solidcraft-visible-when": {
+                "field": "stack_lip",
+                "eq": true
+              }
+            },
+            "lid": {
+              "type": "boolean",
+              "title": "Slide-in lid",
+              "default": false
+            },
+            "lid_thickness": {
+              "type": "number",
+              "title": "Lid thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 5.0,
+              "x-solidcraft-visible-when": {
+                "field": "lid",
+                "eq": true
+              }
+            },
+            "fit_clearance": {
+              "type": "number",
+              "title": "Lid / lip clearance",
+              "unit": "mm",
+              "default": 0.3,
+              "minimum": 0.1,
+              "maximum": 1.0
+            }
+          },
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Token Tray",
+          "x-solidcraft-icon": "icons/token-tray.svg"
+        }
+      },
+      {
+        "name": "box-planner",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Box Insert Planner",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "box_width": {
+              "type": "number",
+              "title": "Box inside width (X)",
+              "unit": "mm",
+              "default": 290.0,
+              "minimum": 30.0,
+              "maximum": 600.0,
+              "x-solidcraft-section": "Game box"
+            },
+            "box_depth": {
+              "type": "number",
+              "title": "Box inside depth (Y)",
+              "unit": "mm",
+              "default": 290.0,
+              "minimum": 30.0,
+              "maximum": 600.0
+            },
+            "box_height": {
+              "type": "number",
+              "title": "Box inside height",
+              "unit": "mm",
+              "default": 70.0,
+              "minimum": 10.0,
+              "maximum": 300.0
+            },
+            "lid_gap": {
+              "type": "number",
+              "title": "Room left under the lid",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 0.0,
+              "maximum": 100.0
+            },
+            "across": {
+              "type": "integer",
+              "title": "Trays across (X)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6,
+              "x-solidcraft-section": "Split"
+            },
+            "widths": {
+              "type": "string",
+              "title": "Widths as parts, e.g. 1,1,2 (replaces Trays across)",
+              "default": "",
+              "maxLength": 80
+            },
+            "along": {
+              "type": "integer",
+              "title": "Trays along (Y)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "depths": {
+              "type": "string",
+              "title": "Depths as parts, e.g. 1,2 (replaces Trays along)",
+              "default": "",
+              "maxLength": 80
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Gap between trays and to the box",
+              "unit": "mm",
+              "default": 1.0,
+              "minimum": 0.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Trays"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 1.6,
+              "minimum": 1.2,
+              "maximum": 6.0
+            },
+            "floor": {
+              "type": "number",
+              "title": "Floor thickness",
+              "unit": "mm",
+              "default": 1.2,
+              "minimum": 0.8,
+              "maximum": 6.0
+            },
+            "scoop": {
+              "type": "boolean",
+              "title": "Scooped front edge",
+              "default": false
+            },
+            "scoop_radius": {
+              "type": "number",
+              "title": "Scoop radius (0 = automatic)",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 60.0,
+              "x-solidcraft-visible-when": {
+                "field": "scoop",
+                "eq": true
+              }
+            }
+          },
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Plan Box Inserts",
+          "x-solidcraft-icon": "icons/box-planner.svg"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "entry": "token-tray",
+  "params": {
+    "columns": 3,
+    "rows": 2,
+    "stack_lip": true,
+    "lip_height": 2,
+    "scoop_radius": 10
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "outer": [
+          120.0,
+          90.0,
+          27.0
+        ],
+        "stack_lip": true,
+        "scoop_radius": 10.0
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}
