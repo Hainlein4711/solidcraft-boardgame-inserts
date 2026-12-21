@@ -1,14 +1,16 @@
 {
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
   "updates": {
     "github": "Hainlein4711/solidcraft-boardgame-inserts"
   },
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "user-storage@0.1",
+    "storage@0.1"
   ],
   "runtime": {
     "module": "boardgame-inserts.wasm",
@@ -29,7 +31,8 @@
         "entries": [
           "card-tray",
           "token-tray",
-          "box-planner"
+          "box-planner",
+          "save-defaults"
         ],
         "icon": "icons/boardgame-inserts.svg"
       }
@@ -81,7 +84,8 @@
                   "const": "custom",
                   "title": "Custom size"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "card_width": {
               "type": "number",
@@ -110,7 +114,8 @@
             "sleeved": {
               "type": "boolean",
               "title": "Sleeved cards",
-              "default": true
+              "default": true,
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "sleeve_allowance": {
               "type": "number",
@@ -153,7 +158,8 @@
               "default": 1.0,
               "minimum": 0.0,
               "maximum": 5.0,
-              "x-solidcraft-section": "Tray"
+              "x-solidcraft-section": "Tray",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "wall": {
               "type": "number",
@@ -161,7 +167,8 @@
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.2,
-              "maximum": 10.0
+              "maximum": 10.0,
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "floor": {
               "type": "number",
@@ -272,7 +279,8 @@
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.2,
-              "maximum": 6.0
+              "maximum": 6.0,
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "floor": {
               "type": "number",
@@ -441,7 +449,8 @@
               "default": 1.0,
               "minimum": 0.0,
               "maximum": 10.0,
-              "x-solidcraft-section": "Trays"
+              "x-solidcraft-section": "Trays",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "wall": {
               "type": "number",
@@ -449,7 +458,8 @@
               "unit": "mm",
               "default": 1.6,
               "minimum": 1.2,
-              "maximum": 6.0
+              "maximum": 6.0,
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "floor": {
               "type": "number",
@@ -481,7 +491,37 @@
           "x-solidcraft-submit-label": "Plan Box Inserts",
           "x-solidcraft-icon": "icons/box-planner.svg"
         }
+      },
+      {
+        "name": "save-defaults",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Save Organizer Defaults",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Save User Defaults",
+          "x-solidcraft-icon": "icons/save-defaults.svg",
+          "properties": {
+            "wall": {
+              "type": "number",
+              "title": "Default wall",
+              "default": 1.6,
+              "minimum": 1.0,
+              "maximum": 5.0,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Default lid clearance",
+              "default": 0.2,
+              "minimum": 0.05,
+              "maximum": 1.0,
+              "unit": "mm"
+            }
+          }
+        }
       }
-    ]
+    ],
+    "data_format": 1
   }
 }

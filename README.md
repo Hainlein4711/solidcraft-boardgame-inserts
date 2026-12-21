@@ -25,6 +25,7 @@ All three tools are in the **Board Game Inserts** drop-down of SolidCraft's **Mo
 | `boardgame-inserts.card-tray` | **Card Tray** | One or more card wells side by side, sized to a card size and sleeves, as deep as the stack of cards, with finger cut-outs on one or both long sides. |
 | `boardgame-inserts.token-tray` | **Token Tray** | Rows × columns of compartments with scooped floors so tokens slide out, with an optional stacking lip or a slide-in lid. |
 | `boardgame-inserts.box-planner` | **Box Insert Planner** | Splits the inside of a game box into open trays that fill it, with a gap around each and room left under the lid, and lists every tray's size. |
+| `boardgame-inserts.save-defaults` | **Save Organizer Defaults** | Stores your preferred wall thickness and lid clearance in SolidCraft user storage. |
 
 ### Card Tray
 

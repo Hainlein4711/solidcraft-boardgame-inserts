@@ -1,0 +1,11 @@
+{
+  "entry": "save-defaults",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "saved": true
+      }
+    }
+  }
+}
