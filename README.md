@@ -74,6 +74,10 @@ The trays are placed as they sit in the box and named by row and column (`Tray A
 - The tools make new parts; they do not change existing ones. To change a tray, delete it and run the tool again with new values.
 - Only sizes go in: no game names or artwork are used or needed.
 
+## In SolidCraft
+
+![Board Game Inserts in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Sleeved card tray, 2 decks (`card-tray`) | Token tray with slide-in lid (`token-tray`) |
