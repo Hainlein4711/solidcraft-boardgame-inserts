@@ -3,7 +3,7 @@
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Printable board game organisers: card trays for any card and sleeve size, scooped token trays with slide-in lids, and a planner that splits a box into trays.",
@@ -23,7 +23,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "boardgame-inserts-0.1.1.zip",
+      "asset": "boardgame-inserts-0.1.2.zip",
       "role": "package"
     },
     {
@@ -45,6 +45,7 @@
     {
       "path": "images/box-planner.png",
       "role": "image"
-    }
+    },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
   "updates": {
