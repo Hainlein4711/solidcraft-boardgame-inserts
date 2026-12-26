@@ -8,6 +8,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/boardgame_inserts.wasm -o boardgame-inserts/boardgame-inserts.wasm
 "$CLI" plugin check boardgame-inserts
 "$CLI" plugin test boardgame-inserts --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs boardgame-inserts
 rm -f boardgame-inserts.zip
 (cd boardgame-inserts && zip -rq ../boardgame-inserts.zip plugin.json boardgame-inserts.wasm icons)
 echo "done: boardgame-inserts.zip"
