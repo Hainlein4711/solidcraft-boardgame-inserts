@@ -1,7 +1,7 @@
 {
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
   "updates": {
@@ -10,7 +10,8 @@
   "capabilities": [
     "commands@0.2",
     "user-storage@0.1",
-    "storage@0.1"
+    "storage@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "boardgame-inserts.wasm",
@@ -238,7 +239,8 @@
           "x-solidcraft-sections": "collapsible",
           "x-solidcraft-submit-label": "Create Card Tray",
           "x-solidcraft-icon": "icons/card-tray.svg"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "token-tray",
@@ -400,7 +402,8 @@
           "x-solidcraft-sections": "collapsible",
           "x-solidcraft-submit-label": "Create Token Tray",
           "x-solidcraft-icon": "icons/token-tray.svg"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "box-planner",
@@ -531,7 +534,8 @@
           "x-solidcraft-sections": "collapsible",
           "x-solidcraft-submit-label": "Plan Box Inserts",
           "x-solidcraft-icon": "icons/box-planner.svg"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "save-defaults",
@@ -545,22 +549,25 @@
           "properties": {
             "wall": {
               "type": "number",
-              "title": "Default wall",
-              "default": 1.6,
-              "minimum": 1.0,
-              "maximum": 5.0,
+              "title": "Default wall (0 = tool's own)",
+              "description": "Every tray starts with this wall thickness. 0 leaves each tool its own default.",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 6.0,
               "unit": "mm"
             },
             "clearance": {
               "type": "number",
               "title": "Default lid clearance",
-              "default": 0.2,
-              "minimum": 0.05,
+              "description": "Gap around the slide-in lid of a token tray.",
+              "default": 0.3,
+              "minimum": 0.1,
               "maximum": 1.0,
               "unit": "mm"
             }
           }
-        }
+        },
+        "dialog_hook": true
       }
     ],
     "data_format": 1
