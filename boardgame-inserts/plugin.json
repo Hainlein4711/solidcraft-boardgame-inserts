@@ -1,7 +1,7 @@
 {
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "min_host_version": "0.68.0",
   "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
   "updates": {
@@ -49,6 +49,7 @@
             "card_size": {
               "type": "string",
               "title": "Card size",
+              "description": "Size of the cards without sleeves. Choose Custom size for any other.",
               "default": "standard",
               "x-solidcraft-section": "Cards",
               "oneOf": [
@@ -90,6 +91,7 @@
             "card_width": {
               "type": "number",
               "title": "Card width",
+              "description": "Width of a card without its sleeve.",
               "unit": "mm",
               "default": 63.5,
               "minimum": 20.0,
@@ -102,6 +104,7 @@
             "card_length": {
               "type": "number",
               "title": "Card length",
+              "description": "Length of a card without its sleeve.",
               "unit": "mm",
               "default": 88.0,
               "minimum": 20.0,
@@ -114,12 +117,14 @@
             "sleeved": {
               "type": "boolean",
               "title": "Sleeved cards",
+              "description": "Makes the tray larger and deeper for cards in sleeves.",
               "default": true,
               "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-boardgame-inserts#readme"
             },
             "sleeve_allowance": {
               "type": "number",
               "title": "Sleeve allowance (added to width and length)",
+              "description": "How much wider and longer a sleeve is than the card.",
               "unit": "mm",
               "default": 3.0,
               "minimum": 0.0,
@@ -132,6 +137,7 @@
             "cards": {
               "type": "integer",
               "title": "Cards per deck",
+              "description": "Number of cards in each deck. It sets the depth of the tray.",
               "default": 60,
               "minimum": 1,
               "maximum": 1000
@@ -139,6 +145,7 @@
             "card_thickness": {
               "type": "number",
               "title": "Card thickness (0 = 0.32 bare / 0.6 sleeved)",
+              "description": "Thickness of one card. 0 uses 0.32 mm, or 0.6 mm with sleeves. For your own value, measure a stack and divide it by the number of cards.",
               "unit": "mm",
               "default": 0.0,
               "minimum": 0.0,
@@ -147,6 +154,7 @@
             "decks": {
               "type": "integer",
               "title": "Decks side by side",
+              "description": "Number of compartments side by side, each for one deck.",
               "default": 1,
               "minimum": 1,
               "maximum": 8
@@ -154,6 +162,7 @@
             "clearance": {
               "type": "number",
               "title": "Clearance around the cards (each side)",
+              "description": "Free space on each side of the cards. Raise it if the cards are hard to take out.",
               "unit": "mm",
               "default": 1.0,
               "minimum": 0.0,
@@ -164,6 +173,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the outer walls and the dividers.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.2,
@@ -173,6 +183,7 @@
             "floor": {
               "type": "number",
               "title": "Floor thickness",
+              "description": "Thickness of the bottom of the tray.",
               "unit": "mm",
               "default": 1.6,
               "minimum": 0.8,
@@ -181,6 +192,7 @@
             "finger_cut": {
               "type": "string",
               "title": "Finger cut-out",
+              "description": "Openings in the long walls that let you grip the cards.",
               "default": "both",
               "oneOf": [
                 {
@@ -200,6 +212,7 @@
             "finger_width": {
               "type": "number",
               "title": "Finger cut-out width",
+              "description": "Width of the openings. About 25 mm suits a finger.",
               "unit": "mm",
               "default": 25.0,
               "minimum": 10.0,
@@ -215,6 +228,7 @@
             "max_height": {
               "type": "number",
               "title": "Max tray height (0 = no limit)",
+              "description": "Limit for the height of the tray, for example the inside height of the box. If the cards do not fit, the tool says how many do. 0 sets no limit.",
               "unit": "mm",
               "default": 0.0,
               "minimum": 0.0,
@@ -237,6 +251,7 @@
             "width": {
               "type": "number",
               "title": "Width (X)",
+              "description": "Outside size of the tray from left to right.",
               "unit": "mm",
               "default": 120.0,
               "minimum": 30.0,
@@ -246,6 +261,7 @@
             "depth": {
               "type": "number",
               "title": "Depth (Y)",
+              "description": "Outside size of the tray from front to back.",
               "unit": "mm",
               "default": 90.0,
               "minimum": 30.0,
@@ -254,6 +270,7 @@
             "height": {
               "type": "number",
               "title": "Height",
+              "description": "Outside height of the tray without the stacking lip.",
               "unit": "mm",
               "default": 25.0,
               "minimum": 8.0,
@@ -262,6 +279,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns",
+              "description": "Number of compartments side by side.",
               "default": 4,
               "minimum": 1,
               "maximum": 10
@@ -269,6 +287,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows",
+              "description": "Number of compartments from front to back.",
               "default": 3,
               "minimum": 1,
               "maximum": 10
@@ -276,6 +295,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the outer walls and the dividers.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.2,
@@ -285,6 +305,7 @@
             "floor": {
               "type": "number",
               "title": "Floor thickness",
+              "description": "Thickness of the bottom of the tray.",
               "unit": "mm",
               "default": 1.2,
               "minimum": 0.8,
@@ -293,6 +314,7 @@
             "scoop": {
               "type": "string",
               "title": "Scooped floor",
+              "description": "Rounds the floor at the edge so that pieces slide out easily.",
               "default": "front",
               "x-solidcraft-section": "Scoop",
               "oneOf": [
@@ -313,6 +335,7 @@
             "scoop_radius": {
               "type": "number",
               "title": "Scoop radius (0 = automatic)",
+              "description": "Size of the rounding. 0 picks a size that fits the compartments.",
               "unit": "mm",
               "default": 0.0,
               "minimum": 0.0,
@@ -328,12 +351,14 @@
             "stack_lip": {
               "type": "boolean",
               "title": "Stacking lip",
+              "description": "Adds a raised edge so that trays of the same size stack without sliding. Not possible together with a lid.",
               "default": false,
               "x-solidcraft-section": "Lid and stacking"
             },
             "lip_height": {
               "type": "number",
               "title": "Lip height",
+              "description": "Height of the raised edge.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.0,
@@ -346,11 +371,13 @@
             "lid": {
               "type": "boolean",
               "title": "Slide-in lid",
+              "description": "Adds a lid that slides in from the front, as a second body. Not possible together with a stacking lip.",
               "default": false
             },
             "lid_thickness": {
               "type": "number",
               "title": "Lid thickness",
+              "description": "Thickness of the lid.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.2,
@@ -363,6 +390,7 @@
             "fit_clearance": {
               "type": "number",
               "title": "Lid / lip clearance",
+              "description": "Play between the lid or the stacking lip and the tray. Raise it if the parts are too tight.",
               "unit": "mm",
               "default": 0.3,
               "minimum": 0.1,
@@ -385,6 +413,7 @@
             "box_width": {
               "type": "number",
               "title": "Box inside width (X)",
+              "description": "Inside size of the box from left to right. Measure at the bottom, where many boxes are narrower.",
               "unit": "mm",
               "default": 290.0,
               "minimum": 30.0,
@@ -394,6 +423,7 @@
             "box_depth": {
               "type": "number",
               "title": "Box inside depth (Y)",
+              "description": "Inside size of the box from front to back. Measure at the bottom, where many boxes are narrower.",
               "unit": "mm",
               "default": 290.0,
               "minimum": 30.0,
@@ -402,6 +432,7 @@
             "box_height": {
               "type": "number",
               "title": "Box inside height",
+              "description": "Inside height of the box with the lid closed.",
               "unit": "mm",
               "default": 70.0,
               "minimum": 10.0,
@@ -410,6 +441,7 @@
             "lid_gap": {
               "type": "number",
               "title": "Room left under the lid",
+              "description": "Free space above the trays, for example for the board and the rules.",
               "unit": "mm",
               "default": 3.0,
               "minimum": 0.0,
@@ -418,6 +450,7 @@
             "across": {
               "type": "integer",
               "title": "Trays across (X)",
+              "description": "Number of equal trays from left to right.",
               "default": 2,
               "minimum": 1,
               "maximum": 6,
@@ -426,12 +459,14 @@
             "widths": {
               "type": "string",
               "title": "Widths as parts, e.g. 1,1,2 (replaces Trays across)",
+              "description": "Splits the width into unequal trays. 1,1,2 makes the third tray twice as wide as the others.",
               "default": "",
               "maxLength": 80
             },
             "along": {
               "type": "integer",
               "title": "Trays along (Y)",
+              "description": "Number of equal trays from front to back.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -439,12 +474,14 @@
             "depths": {
               "type": "string",
               "title": "Depths as parts, e.g. 1,2 (replaces Trays along)",
+              "description": "Splits the depth into unequal trays. 1,2 makes the second tray twice as deep as the first.",
               "default": "",
               "maxLength": 80
             },
             "clearance": {
               "type": "number",
               "title": "Gap between trays and to the box",
+              "description": "Free space between the trays and to the walls of the box. Raise it if the trays are hard to take out.",
               "unit": "mm",
               "default": 1.0,
               "minimum": 0.0,
@@ -455,6 +492,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the outer walls and the dividers.",
               "unit": "mm",
               "default": 1.6,
               "minimum": 1.2,
@@ -464,6 +502,7 @@
             "floor": {
               "type": "number",
               "title": "Floor thickness",
+              "description": "Thickness of the bottom of the tray.",
               "unit": "mm",
               "default": 1.2,
               "minimum": 0.8,
@@ -472,11 +511,13 @@
             "scoop": {
               "type": "boolean",
               "title": "Scooped front edge",
+              "description": "Rounds the floor at the front edge so that pieces slide out easily.",
               "default": false
             },
             "scoop_radius": {
               "type": "number",
               "title": "Scoop radius (0 = automatic)",
+              "description": "Size of the rounding. 0 picks a size that fits the compartments.",
               "unit": "mm",
               "default": 0.0,
               "minimum": 0.0,
