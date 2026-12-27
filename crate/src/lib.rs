@@ -3,6 +3,7 @@
 mod box_planner;
 mod card_tray;
 mod common;
+mod host;
 mod token_tray;
 mod tray;
 
@@ -10,7 +11,7 @@ mod tray;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::{commands, storage, user_storage};
+    use craft::plugin::{storage, user_storage};
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -18,40 +19,46 @@ mod component {
     use crate::box_planner;
     use crate::card_tray;
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::token_tray;
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "card-tray" => run_card_tray(&params),
-                "token-tray" => run_token_tray(&params),
-                "box-planner" => run_box_planner(&params),
-                "save-defaults" => run_save_defaults(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if let Ok(ref reply_str) = result
-                && entry != "save-defaults"
-            {
-                let _ = commands::run("view.fit", "{}");
-                let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
-                if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
-                    && let Some(obj) = v.as_object_mut()
-                {
-                    obj.entry("print_orientation").or_insert_with(|| {
-                        json!("Print trays flat on their base; slide-in lids print flat face-down.")
-                    });
-                    obj.entry("next_step").or_insert_with(|| {
-                        json!("Export all trays together as STL + BOM with Project Bundle Exporter.")
-                    });
-                    return Ok(v.to_string());
-                }
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "card-tray" => run_card_tray(&params),
+            "token-tray" => run_token_tray(&params),
+            "box-planner" => run_box_planner(&params),
+            "save-defaults" => run_save_defaults(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if let Ok(ref reply_str) = result
+            && entry != "save-defaults"
+        {
+            let _ = commands::run("view.fit", "{}");
+            let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
+            if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
+                && let Some(obj) = v.as_object_mut()
+            {
+                obj.entry("print_orientation").or_insert_with(|| {
+                    json!("Print trays flat on their base; slide-in lids print flat face-down.")
+                });
+                obj.entry("next_step").or_insert_with(|| {
+                    json!("Export all trays together as STL + BOM with Project Bundle Exporter.")
+                });
+                return Ok(v.to_string());
+            }
+        }
+        result
     }
 
     fn run_save_defaults(params: &Value) -> Result<String, PluginError> {
