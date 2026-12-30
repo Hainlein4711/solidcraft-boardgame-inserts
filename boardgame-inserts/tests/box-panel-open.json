@@ -1,0 +1,13 @@
+{
+  "entry": "box-panel",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "panel": "box-layout",
+        "parts": 0,
+        "box_layout": true
+      }
+    }
+  }
+}

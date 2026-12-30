@@ -4,7 +4,7 @@
 
 **Make your game box tidy in minutes.** Print card trays that fit your cards with or without sleeves, token trays whose scooped compartments let small pieces slide straight out, and let the box planner split the inside of a game box into trays that fit with room left for the lid. You give sizes only; the plugin works out wells, depths and tray sizes and tells you every number. Built as exact native geometry in clean-room Rust/WebAssembly (`craft:plugin@0.2.0`) for [SolidCraft](https://solidcraft.io/).
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 
@@ -25,6 +25,7 @@ All three tools are in the **Board Game Inserts** drop-down of SolidCraft's **Mo
 | `boardgame-inserts.card-tray` | **Card Tray** | One or more card wells side by side, sized to a card size and sleeves, as deep as the stack of cards, with finger cut-outs on one or both long sides. |
 | `boardgame-inserts.token-tray` | **Token Tray** | Rows × columns of compartments with scooped floors so tokens slide out, with an optional stacking lip or a slide-in lid. |
 | `boardgame-inserts.box-planner` | **Box Insert Planner** | Splits the inside of a game box into open trays that fill it, with a gap around each and room left under the lid, and lists every tray's size. |
+| `boardgame-inserts.box-panel` | **Live Box Layout Panel** | Opens the docked **Box Layout** panel showing tray dimensions (mm/inches), estimated PLA weight, total footprint, and standard game-box fit (`Small`, `Catan`, `Kallax`). |
 | `boardgame-inserts.save-defaults` | **Save Organizer Defaults** | Saves your wall thickness for all trays and the lid clearance for token trays. The other tools start with these values in every design. |
 
 ### Card Tray
@@ -77,6 +78,10 @@ The trays are placed as they sit in the box and named by row and column (`Tray A
 ## In SolidCraft
 
 ![Board Game Inserts in SolidCraft](images/in-app.png)
+
+### Live Box Layout Panel
+
+![Board Game Inserts live panel in SolidCraft](images/live-panel.png)
 
 ## Previews
 

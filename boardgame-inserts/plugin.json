@@ -1,9 +1,9 @@
 {
   "id": "boardgame-inserts",
   "name": "Board Game Inserts",
-  "version": "0.1.5",
-  "min_host_version": "0.68.0",
-  "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, and a planner that splits a box into trays that fit.",
+  "version": "0.2.0",
+  "min_host_version": "0.70.0",
+  "description": "Printable board game box organisers: card trays sized to card and sleeve sizes, token trays with scooped compartments and slide-in lids, a box layout planner, and a live Box Layout panel.",
   "updates": {
     "github": "Hainlein4711/solidcraft-boardgame-inserts"
   },
@@ -11,7 +11,9 @@
     "commands@0.2",
     "user-storage@0.1",
     "storage@0.1",
-    "dialog@0.1"
+    "dialog@0.1",
+    "ui@0.1",
+    "design@0.1"
   ],
   "runtime": {
     "module": "boardgame-inserts.wasm",
@@ -33,6 +35,7 @@
           "card-tray",
           "token-tray",
           "box-planner",
+          "box-panel",
           "save-defaults"
         ],
         "icon": "icons/boardgame-inserts.svg"
@@ -568,8 +571,90 @@
           }
         },
         "dialog_hook": true
+      },
+      {
+        "name": "box-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Live Box Layout Panel",
+          "x-solidcraft-icon": "icons/box-panel.svg",
+          "additionalProperties": true,
+          "properties": {}
+        }
+      },
+      {
+        "name": "box-changed",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        }
       }
     ],
+    "listeners": [
+      {
+        "entry": "box-changed",
+        "on": ["design.changed"]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "box-layout",
+          "title": "Box Layout",
+          "zones": ["bottom", "right"],
+          "initially_visible": false,
+          "layout": {
+            "root": 0,
+            "nodes": [
+              { "widget": { "group": [1, 2, 3] } },
+              {
+                "widget": {
+                  "toolbar": [
+                    { "label": "Refresh", "icon": null, "entry": "box-panel" }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/parts",
+                    "row_id": "id",
+                    "columns": [
+                      { "key": "part", "label": "Tray", "unit": null },
+                      { "key": "kind", "label": "Type", "unit": null },
+                      { "key": "w", "label": "W", "unit": "length" },
+                      { "key": "d", "label": "D", "unit": "length" },
+                      { "key": "h", "label": "H", "unit": "length" },
+                      { "key": "pla", "label": "PLA", "unit": null }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/summary",
+                    "fields": [
+                      { "key": "state", "label": "Status", "kind": "text", "choices": [], "on_change": null },
+                      { "key": "box_fit", "label": "Box Fit", "kind": "text", "choices": [], "on_change": null },
+                      { "key": "totals", "label": "Totals", "kind": "text", "choices": [], "on_change": null }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    },
     "data_format": 1
   }
 }
